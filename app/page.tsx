@@ -1,8 +1,7 @@
 "use client"
 
 import type React from "react"
-
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -11,12 +10,97 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Badge } from "@/components/ui/badge"
-import { Star, Phone, Mail, MapPin, Clock, Users, Leaf, Award, ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
+import {
+  Star,
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Users,
+  Leaf,
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  Menu,
+  X,
+  Share2,
+  Instagram,
+  MessageCircle,
+} from "lucide-react"
+
+const heroImages = [
+  "/luxury-spa-hero-1.png",
+  "/luxury-spa-hero-2.png",
+  "/luxury-spa-hero-3.png",
+  "/luxury-spa-hero-4.png",
+]
+
+const reviews = [
+  {
+    name: "Анна",
+    text: "Лучший массаж в Москве! Чувствую себя обновлённой.",
+    rating: 5,
+    avatar: "А",
+  },
+  {
+    name: "Сергей",
+    text: "SPA-пакет для двоих — незабываемый подарок. Рекомендую!",
+    rating: 5,
+    avatar: "С",
+  },
+  {
+    name: "Ирина",
+    text: "Атмосфера, сервис и качество на высоте.",
+    rating: 5,
+    avatar: "И",
+  },
+  {
+    name: "Михаил",
+    text: "Хаммам превзошел все ожидания. Обязательно вернусь!",
+    rating: 5,
+    avatar: "М",
+  },
+  {
+    name: "Елена",
+    text: "Профессиональные мастера и уютная атмосфера. Спасибо!",
+    rating: 5,
+    avatar: "Е",
+  },
+]
+
+const services = [
+  {
+    title: "Тайский массаж",
+    price: "2000 руб",
+    duration: "60 мин",
+    image: "/thai-massage-spa.png",
+    description: "Традиционный тайский массаж для восстановления энергии",
+  },
+  {
+    title: "Хаммам",
+    price: "1500 руб",
+    duration: "45 мин",
+    image: "/hammam-steam-room.png",
+    description: "Турецкая баня с паровыми процедурами",
+  },
+  {
+    title: 'SPA-пакет "Romantic for Two"',
+    price: "4500 руб",
+    duration: "120 мин",
+    image: "/couples-spa-romantic-massage.png",
+    description: "Романтический SPA-пакет для двоих",
+  },
+]
 
 export default function HarmonySpaPage() {
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [currentReviewIndex, setCurrentReviewIndex] = useState(0)
+
+  const [sliderStates, setSliderStates] = useState({
+    currentImageIndex: 0,
+    currentReviewIndex: 0,
+  })
+
   const [bookingData, setBookingData] = useState({
     name: "",
     phone: "",
@@ -28,62 +112,49 @@ export default function HarmonySpaPage() {
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
 
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const heroImages = [
-    "/luxury-spa-hero-1.png",
-    "/luxury-spa-hero-2.png",
-    "/luxury-spa-hero-3.png",
-    "/luxury-spa-hero-4.png",
-  ]
-
-  const reviews = [
-    {
-      name: "Анна",
-      text: "Лучший массаж в Москве! Чувствую себя обновлённой.",
-      rating: 5,
-      avatar: "А",
-    },
-    {
-      name: "Сергей",
-      text: "SPA-пакет для двоих — незабываемый подарок. Рекомендую!",
-      rating: 5,
-      avatar: "С",
-    },
-    {
-      name: "Ирина",
-      text: "Атмосфера, сервис и качество на высоте.",
-      rating: 5,
-      avatar: "И",
-    },
-    {
-      name: "Михаил",
-      text: "Хаммам превзошел все ожидания. Обязательно вернусь!",
-      rating: 5,
-      avatar: "М",
-    },
-    {
-      name: "Елена",
-      text: "Профессиональные мастера и уютная атмосфера. Спасибо!",
-      rating: 5,
-      avatar: "Е",
-    },
-  ]
+  const heroIntervalRef = useRef<NodeJS.Timeout | null>(null)
+  const reviewIntervalRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length)
+    heroIntervalRef.current = setInterval(() => {
+      setSliderStates((prev) => ({
+        ...prev,
+        currentImageIndex: (prev.currentImageIndex + 1) % heroImages.length,
+      }))
     }, 4000)
 
-    return () => clearInterval(interval)
-  }, [heroImages.length])
+    return () => {
+      if (heroIntervalRef.current) clearInterval(heroIntervalRef.current)
+    }
+  }, [])
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentReviewIndex((prevIndex) => (prevIndex + 1) % reviews.length)
+    reviewIntervalRef.current = setInterval(() => {
+      setSliderStates((prev) => ({
+        ...prev,
+        currentReviewIndex: (prev.currentReviewIndex + 1) % reviews.length,
+      }))
     }, 5000)
 
-    return () => clearInterval(interval)
-  }, [reviews.length])
+    return () => {
+      if (reviewIntervalRef.current) clearInterval(reviewIntervalRef.current)
+    }
+  }, [])
+
+  const shareService = (service: (typeof services)[0]) => {
+    if (navigator.share) {
+      navigator.share({
+        title: `${service.title} - Harmony SPA`,
+        text: `${service.description} - ${service.price}`,
+        url: window.location.href + "#services",
+      })
+    } else {
+      // Fallback for browsers without Web Share API
+      const text = `${service.title} в Harmony SPA - ${service.description}. Цена: ${service.price}. Забронировать: ${window.location.href}#booking`
+      navigator.clipboard.writeText(text)
+      alert("Ссылка скопирована в буфер обмена!")
+    }
+  }
 
   const formatPhoneNumber = (value: string) => {
     const cleaned = value.replace(/\D/g, "")
@@ -103,7 +174,7 @@ export default function HarmonySpaPage() {
     if (!bookingData.date) newErrors.date = "Выберите дату"
     if (!bookingData.time) newErrors.time = "Выберите время"
 
-    if (bookingData.phone && !/^\+?[78][\s\-()]?[\d\s\-()]{10,}$/.test(bookingData.phone)) {
+    if (bookingData.phone && !/^\+?[78][\s\-()]*[\d\s\-()]{10,}$/.test(bookingData.phone)) {
       newErrors.phone = "Некорректный номер телефона"
     }
 
@@ -138,19 +209,31 @@ export default function HarmonySpaPage() {
   }
 
   const nextImage = () => {
-    setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length)
+    setSliderStates((prev) => ({
+      ...prev,
+      currentImageIndex: (prev.currentImageIndex + 1) % heroImages.length,
+    }))
   }
 
   const prevImage = () => {
-    setCurrentImageIndex((prevIndex) => (prevIndex - 1 + heroImages.length) % heroImages.length)
+    setSliderStates((prev) => ({
+      ...prev,
+      currentImageIndex: (prev.currentImageIndex - 1 + heroImages.length) % heroImages.length,
+    }))
   }
 
   const nextReview = () => {
-    setCurrentReviewIndex((prevIndex) => (prevIndex + 1) % reviews.length)
+    setSliderStates((prev) => ({
+      ...prev,
+      currentReviewIndex: (prev.currentReviewIndex + 1) % reviews.length,
+    }))
   }
 
   const prevReview = () => {
-    setCurrentReviewIndex((prevIndex) => (prevIndex - 1 + reviews.length) % reviews.length)
+    setSliderStates((prev) => ({
+      ...prev,
+      currentReviewIndex: (prev.currentReviewIndex - 1 + reviews.length) % reviews.length,
+    }))
   }
 
   return (
@@ -253,7 +336,7 @@ export default function HarmonySpaPage() {
           <div
             key={index}
             className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-              index === currentImageIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
+              index === sliderStates.currentImageIndex ? "opacity-100 scale-100" : "opacity-0 scale-105"
             }`}
             style={{
               backgroundImage: `url(${image})`,
@@ -303,6 +386,25 @@ export default function HarmonySpaPage() {
                 Посмотреть услуги
               </Button>
             </div>
+
+            <div className="flex justify-center gap-4 mt-8 animate-slide-up animation-delay-800">
+              <a
+                href="https://instagram.com/harmonyspa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 hover:scale-110 transition-all duration-300 group"
+              >
+                <Instagram className="w-6 h-6 text-white group-hover:text-primary" />
+              </a>
+              <a
+                href="https://t.me/harmonyspa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 hover:scale-110 transition-all duration-300 group"
+              >
+                <MessageCircle className="w-6 h-6 text-white group-hover:text-primary" />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -310,9 +412,9 @@ export default function HarmonySpaPage() {
           {heroImages.map((_, index) => (
             <button
               key={index}
-              onClick={() => setCurrentImageIndex(index)}
+              onClick={() => setSliderStates((prev) => ({ ...prev, currentImageIndex: index }))}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                index === currentImageIndex
+                index === sliderStates.currentImageIndex
                   ? "bg-primary scale-125 shadow-lg"
                   : "bg-white/50 hover:bg-white/75 hover:scale-110"
               }`}
@@ -370,29 +472,7 @@ export default function HarmonySpaPage() {
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold text-center mb-12 scroll-reveal">Наши услуги</h2>
           <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Тайский массаж",
-                price: "2000 руб",
-                duration: "60 мин",
-                image: "/thai-massage-spa.png",
-                description: "Традиционный тайский массаж для восстановления энергии",
-              },
-              {
-                title: "Хаммам",
-                price: "1500 руб",
-                duration: "45 мин",
-                image: "/hammam-steam-room.png",
-                description: "Турецкая баня с паровыми процедурами",
-              },
-              {
-                title: 'SPA-пакет "Romantic for Two"',
-                price: "4500 руб",
-                duration: "120 мин",
-                image: "/couples-spa-romantic-massage.png",
-                description: "Романтический SPA-пакет для двоих",
-              },
-            ].map((service, index) => (
+            {services.map((service, index) => (
               <Card
                 key={index}
                 className="bg-card border-primary/20 hover:border-primary hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-2 transition-all duration-300 scroll-reveal group"
@@ -428,12 +508,22 @@ export default function HarmonySpaPage() {
                     >
                       Забронировать
                     </Button>
-                    <Button
-                      variant="outline"
-                      className="w-full border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 bg-transparent"
-                    >
-                      Подробнее
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        className="flex-1 border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 bg-transparent"
+                      >
+                        Подробнее
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => shareService(service)}
+                        className="border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 bg-transparent"
+                      >
+                        <Share2 className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -502,8 +592,14 @@ export default function HarmonySpaPage() {
                       className={`bg-input text-foreground border-primary/20 focus:border-primary transition-all duration-300 ${
                         errors.name ? "border-red-500 focus:border-red-500" : ""
                       }`}
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? "name-error" : undefined}
                     />
-                    {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+                    {errors.name && (
+                      <p id="name-error" className="text-red-500 text-sm mt-1">
+                        {errors.name}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <Label htmlFor="phone">Телефон *</Label>
@@ -520,8 +616,14 @@ export default function HarmonySpaPage() {
                       className={`bg-input text-foreground border-primary/20 focus:border-primary transition-all duration-300 ${
                         errors.phone ? "border-red-500 focus:border-red-500" : ""
                       }`}
+                      aria-invalid={!!errors.phone}
+                      aria-describedby={errors.phone ? "phone-error" : undefined}
                     />
-                    {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
+                    {errors.phone && (
+                      <p id="phone-error" className="text-red-500 text-sm mt-1">
+                        {errors.phone}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -537,8 +639,14 @@ export default function HarmonySpaPage() {
                     className={`bg-input text-foreground border-primary/20 focus:border-primary transition-all duration-300 ${
                       errors.email ? "border-red-500 focus:border-red-500" : ""
                     }`}
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                   />
-                  {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                  {errors.email && (
+                    <p id="email-error" className="text-red-500 text-sm mt-1">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
                 <div>
                   <Label htmlFor="service">Выберите услугу *</Label>
@@ -553,6 +661,8 @@ export default function HarmonySpaPage() {
                       className={`bg-input text-foreground border-primary/20 focus:border-primary transition-all duration-300 ${
                         errors.service ? "border-red-500 focus:border-red-500" : ""
                       }`}
+                      aria-invalid={!!errors.service}
+                      aria-describedby={errors.service ? "service-error" : undefined}
                     >
                       <SelectValue placeholder="Выберите услугу" />
                     </SelectTrigger>
@@ -562,7 +672,11 @@ export default function HarmonySpaPage() {
                       <SelectItem value="romantic-spa">SPA-пакет "Romantic for Two" - 4500 руб</SelectItem>
                     </SelectContent>
                   </Select>
-                  {errors.service && <p className="text-red-500 text-sm mt-1">{errors.service}</p>}
+                  {errors.service && (
+                    <p id="service-error" className="text-red-500 text-sm mt-1">
+                      {errors.service}
+                    </p>
+                  )}
                 </div>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
@@ -579,8 +693,14 @@ export default function HarmonySpaPage() {
                       className={`bg-input text-foreground border-primary/20 focus:border-primary transition-all duration-300 ${
                         errors.date ? "border-red-500 focus:border-red-500" : ""
                       }`}
+                      aria-invalid={!!errors.date}
+                      aria-describedby={errors.date ? "date-error" : undefined}
                     />
-                    {errors.date && <p className="text-red-500 text-sm mt-1">{errors.date}</p>}
+                    {errors.date && (
+                      <p id="date-error" className="text-red-500 text-sm mt-1">
+                        {errors.date}
+                      </p>
+                    )}
                   </div>
                   <div>
                     <Label htmlFor="time">Время *</Label>
@@ -595,6 +715,8 @@ export default function HarmonySpaPage() {
                         className={`bg-input text-foreground border-primary/20 focus:border-primary transition-all duration-300 ${
                           errors.time ? "border-red-500 focus:border-red-500" : ""
                         }`}
+                        aria-invalid={!!errors.time}
+                        aria-describedby={errors.time ? "time-error" : undefined}
                       >
                         <SelectValue placeholder="Выберите время" />
                       </SelectTrigger>
@@ -607,7 +729,11 @@ export default function HarmonySpaPage() {
                         <SelectItem value="20:00">20:00</SelectItem>
                       </SelectContent>
                     </Select>
-                    {errors.time && <p className="text-red-500 text-sm mt-1">{errors.time}</p>}
+                    {errors.time && (
+                      <p id="time-error" className="text-red-500 text-sm mt-1">
+                        {errors.time}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div>
@@ -643,7 +769,7 @@ export default function HarmonySpaPage() {
             <div className="overflow-hidden">
               <div
                 className="flex transition-transform duration-500 ease-in-out"
-                style={{ transform: `translateX(-${currentReviewIndex * 100}%)` }}
+                style={{ transform: `translateX(-${sliderStates.currentReviewIndex * 100}%)` }}
               >
                 {reviews.map((review, index) => (
                   <div key={index} className="w-full flex-shrink-0 px-4">
@@ -683,9 +809,11 @@ export default function HarmonySpaPage() {
               {reviews.map((_, index) => (
                 <button
                   key={index}
-                  onClick={() => setCurrentReviewIndex(index)}
+                  onClick={() => setSliderStates((prev) => ({ ...prev, currentReviewIndex: index }))}
                   className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                    index === currentReviewIndex ? "bg-primary scale-125" : "bg-primary/30 hover:bg-primary/50"
+                    index === sliderStates.currentReviewIndex
+                      ? "bg-primary scale-125"
+                      : "bg-primary/30 hover:bg-primary/50"
                   }`}
                 />
               ))}
@@ -788,19 +916,25 @@ export default function HarmonySpaPage() {
               <h4 className="font-semibold mb-4 text-card-foreground">Социальные сети</h4>
               <div className="space-y-2">
                 <a
-                  href="#"
+                  href="https://instagram.com/harmonyspa"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block hover:text-primary transition-all duration-300 hover:scale-105 hover:translate-x-1"
                 >
                   Instagram
                 </a>
                 <a
-                  href="#"
+                  href="https://facebook.com/harmonyspa"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block hover:text-primary transition-all duration-300 hover:scale-105 hover:translate-x-1"
                 >
                   Facebook
                 </a>
                 <a
-                  href="#"
+                  href="https://t.me/harmonyspa"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block hover:text-primary transition-all duration-300 hover:scale-105 hover:translate-x-1"
                 >
                   Telegram
