@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to warm, cozy SPA colors - terracotta, cream, peach tones */
+  --background: #f5f0e1; /* Cream for overall background */
+  --foreground: #2d2926; /* Deep Charcoal for primary text */
+  --card: #f8ede3; /* Soft Rose for card backgrounds */
+  --card-foreground: #2d2926; /* Deep Charcoal for card text */
+  --popover: #ffffff; /* White for popover backgrounds */
+  --popover-foreground: #2d2926; /* Deep Charcoal for popover text */
+  --primary: #d97b5e; /* Terracotta for primary buttons */
+  --primary-foreground: #ffffff; /* White for text on primary buttons */
+  --secondary: #ebaf9d; /* Peach for secondary buttons */
+  --secondary-foreground: #2d2926; /* Deep Charcoal for text on secondary buttons */
+  --muted: #f8ede3; /* Soft Rose for muted elements */
+  --muted-foreground: #2d2926; /* Deep Charcoal for muted text */
+  --accent: #d97b5e; /* Terracotta for accent features */
+  --accent-foreground: #ffffff; /* White for accent text */
+  --destructive: #ff6b6b; /* Soft Red for destructive actions */
+  --destructive-foreground: #ffffff; /* White for destructive text */
+  --border: #ebaf9d; /* Peach for borders */
+  --input: #ffffff; /* White for input fields */
+  --ring: #d97b5e; /* Terracotta for focus rings */
+  --chart-1: #f5f0e1; /* Cream for chart backgrounds */
+  --chart-2: #ebaf9d; /* Peach for chart highlights */
+  --chart-3: #d97b5e; /* Terracotta for chart accents */
+  --chart-4: #f8ede3; /* Soft Rose for chart elements */
+  --chart-5: #2d2926; /* Deep Charcoal for chart text */
+  --radius: 0.5rem; /* Rounded corners for a soft feel */
+  --sidebar: #f8ede3; /* Soft Rose for sidebar background */
+  --sidebar-foreground: #2d2926; /* Deep Charcoal for sidebar text */
+  --sidebar-primary: #d97b5e; /* Terracotta for primary sidebar features */
+  --sidebar-primary-foreground: #ffffff; /* White for primary sidebar text */
+  --sidebar-accent: #ebaf9d; /* Peach for sidebar accents */
+  --sidebar-accent-foreground: #2d2926; /* Deep Charcoal for sidebar accent text */
+  --sidebar-border: #ebaf9d; /* Peach for sidebar borders */
+  --sidebar-ring: #d97b5e; /* Terracotta for sidebar focus rings */
+}
+
+.dark {
+  /* Dark mode with warm evening spa tones */
+  --background: #2d2926; /* Deep Charcoal background */
+  --foreground: #f5f0e1; /* Cream text */
+  --card: #3a3530; /* Darker warm card background */
+  --card-foreground: #f5f0e1; /* Cream card text */
+  --popover: #3a3530; /* Darker warm popover */
+  --popover-foreground: #f5f0e1; /* Cream popover text */
+  --primary: #d97b5e; /* Terracotta primary */
+  --primary-foreground: #ffffff; /* White primary text */
+  --secondary: #4a453f; /* Darker secondary */
+  --secondary-foreground: #f5f0e1; /* Cream secondary text */
+  --muted: #3a3530; /* Darker muted */
+  --muted-foreground: #c4b8a8; /* Lighter muted text */
+  --accent: #ebaf9d; /* Peach accent */
+  --accent-foreground: #2d2926; /* Dark accent text */
+  --destructive: #ff6b6b; /* Soft Red */
+  --destructive-foreground: #ffffff; /* White destructive text */
+  --border: #4a453f; /* Darker border */
+  --input: #3a3530; /* Darker input */
+  --ring: #d97b5e; /* Terracotta ring */
+  --chart-1: #2d2926; /* Dark chart background */
+  --chart-2: #ebaf9d; /* Peach chart highlights */
+  --chart-3: #d97b5e; /* Terracotta chart accents */
+  --chart-4: #3a3530; /* Dark chart elements */
+  --chart-5: #f5f0e1; /* Cream chart text */
+  --sidebar: #2d2926; /* Dark sidebar */
+  --sidebar-foreground: #f5f0e1; /* Cream sidebar text */
+  --sidebar-primary: #d97b5e; /* Terracotta sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #3a3530; /* Dark sidebar accent */
+  --sidebar-accent-foreground: #f5f0e1; /* Cream sidebar accent text */
+  --sidebar-border: #4a453f; /* Dark sidebar border */
+  --sidebar-ring: #d97b5e; /* Terracotta sidebar ring */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Added custom styles for SPA website */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(26, 26, 26, 0.8);
+}
+
+.warm-gradient {
+  background: linear-gradient(135deg, #d97b5e, #ebaf9d);
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
